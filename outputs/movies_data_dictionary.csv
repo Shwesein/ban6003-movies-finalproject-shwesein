@@ -1,0 +1,11 @@
+column_name,description,source,transformation_or_derivation,notes_or_concerns,data_type
+movieId,Unique MovieLens movie ID,movies_metadata.csv,Kept unchanged,Primary key; not a model feature,int64
+tmdbId,TMDB movie ID,movies_metadata.csv,Kept unchanged,Used to join credits and keywords; not a model feature,int64
+title,Movie title,movies_metadata.csv,Kept unchanged,Display label; titles may repeat,str
+primary_genre,Single primary genre recorded for the movie,movies_metadata.csv,Removed surrounding spaces,35 missing; does not represent every genre of a movie,str
+runtime,Runtime in minutes,movies_metadata.csv,Replaced nonpositive values with missing,20 missing; unusually long values retained for review,float64
+release_year,Year the movie was released,movies_metadata.csv,Kept unchanged,Older releases may reflect different audience preferences,int64
+long_runtime_flag,True when runtime exceeds 300 minutes,runtime,runtime > 300,"Review flag, not proof of error; missing runtimes produce False",bool
+user_rating_mean,Average user rating on a 0.5 to 5 scale,ratings.csv,Mean rating grouped by movieId,Model target; 57 movies have no ratings,float64
+user_rating_count,Number of user ratings for the movie,ratings.csv,Count of ratings grouped by movieId,"Used for eligibility, not as a predictor; 57 missing after join",float64
+rating_target_eligible,True when a movie has at least 20 ratings,user_rating_count,user_rating_count >= 20,Selection flag; movies without ratings are False,bool
